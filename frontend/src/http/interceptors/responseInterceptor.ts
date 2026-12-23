@@ -144,7 +144,6 @@ export const responseErrorInterceptor = async (
     // Reject all queued requests
     processQueue(refreshError);
 
-    // Refresh failed: invalidate the local session
     tokenStorage.clearTokens();
 
     if (typeof window !== "undefined") {
