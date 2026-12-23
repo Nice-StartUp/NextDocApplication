@@ -141,7 +141,6 @@ export const responseErrorInterceptor = async (
 
   } catch (refreshError) {
 
-    // Reject all queued requests
     processQueue(refreshError);
 
     tokenStorage.clearTokens();
