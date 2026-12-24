@@ -1,0 +1,55 @@
+Getting Started
+
+Follow the instructions below to set up and run the project on your local machine.
+
+1. Clone the Repository
+
+Clone the repository using the following command:
+
+git clone https://github.com/Nice-StartUp/NextDocApplication.git
+
+2. Navigate to the Project Directory
+
+cd NextDocApplication
+
+3. Install Dependencies
+
+The project consists of two parts: Frontend and Server. Install the dependencies for both.
+
+Frontend:
+
+bash
+cd frontend
+npm install
+
+
+Server:
+
+bash
+cd ../server
+npm install
+
+4. Run the Project
+
+You need to build and start both the frontend and server separately.
+
+Frontend:
+
+Open a terminal and run:
+
+cd frontend
+npm run build
+npm run dev
+
+
+Server:
+
+Open another terminal and run:
+
+cd server
+npm run build
+npm run dev
+
+5. Access the Application
+
+Once both the frontend and server are running successfully, open the local URL provided in your frontend terminal to access the application.
