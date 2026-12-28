@@ -109,14 +109,13 @@ export class AppLogger implements LoggerService {
     return /\n\s+at /.test(value);
   }
 
-  // Redacts sensitive keys and makes values safe for JSON.stringify
   private sanitize(value: unknown, seen: WeakSet<object> = new WeakSet()): unknown {
     if (typeof value === 'bigint') return value.toString();
     if (value === null || typeof value !== 'object') return value;
     if (value instanceof Error) {
       return { name: value.name, message: value.message, stack: value.stack };
     }
-    // Dates, Mongo ObjectIds, Mongoose documents
+    
     const json = (value as { toJSON?: () => unknown }).toJSON;
     if (typeof json === 'function') {
       return this.sanitize(json.call(value), seen);

@@ -8,6 +8,27 @@ async function bootstrap() {
     instrument: ObserveInstrument,
   });
 
+  const origins = (process.env.CORS_ORIGINS ?? 'http://localhost:5173')
+    .split(',')
+    .map((o) => o.trim().replace(/\/+$/, ''))
+    .filter(Boolean);
+
+  app.enableCors({
+    origin: (origin: string, cb: (arg0: null, arg1: boolean) => any) => {
+      if (!origin) return cb(null, true);
+      return cb(null, origins.includes(origin));
+    },
+    credentials: true,
+    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+    allowedHeaders: [
+      'Content-Type',
+      'Authorization',
+      'X-Requested-With',
+      'X-Tenant-Id',
+    ],
+    optionsSuccessStatus: 204,
+  });
+
   const logger = app.get(AppLogger);
 
   app.useLogger(logger);
