@@ -1,0 +1,54 @@
+name: Send PR Open & Merge Email
+
+on:
+  pull_request:
+    types: [opened, closed]
+    branches:
+      - main # Remove these two lines if you want alerts for all branches
+
+jobs:
+  notify-pr:
+    # Runs when a PR is opened OR when a PR is actually merged (ignores unmerged closes)
+    if: github.event.action == 'opened' || github.event.pull_request.merged == true
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Send email when PR is opened
+        if: github.event.action == 'opened'
+        uses: dawidd6/action-send-mail@v24
+        with:
+          server_address: gmail.com
+          server_port: 465
+          secure: true
+          username: ${{ secrets.MAIL_USERNAME }}
+          password: ${{ secrets.MAIL_PASSWORD }}
+          subject: "New PR Opened: #${{ github.event.pull_request.number }} - ${{ github.event.pull_request.title }}"
+          to: akarshvamshis1915@gmail.com, gowthamvikas95@gmail.com
+          from: "GitHub Notifications <${{ secrets.MAIL_USERNAME }}>"
+          body: |
+            A new pull request has been raised targeting ${{ github.base_ref }}.
+
+            Repository: ${{ github.repository }}
+            PR: #${{ github.event.pull_request.number }} - ${{ github.event.pull_request.title }}
+            Opened by: ${{ github.actor }}
+            Review here: ${{ github.event.pull_request.html_url }}
+
+      - name: Send email when PR is merged
+        if: github.event.action == 'closed' && github.event.pull_request.merged == true
+        uses: dawidd6/action-send-mail@v24
+        with:
+          server_address: gmail.com
+          server_port: 465
+          secure: true
+          username: ${{ secrets.MAIL_USERNAME }}
+          password: ${{ secrets.MAIL_PASSWORD }}
+          subject: "PR Merged: #${{ github.event.pull_request.number }} - ${{ github.event.pull_request.title }}"
+          to: akarshvamshis1915@gmail.com, gowthamvikas95@gmail.com
+          from: "GitHub Notifications <${{ secrets.MAIL_USERNAME }}>"
+          body: |
+            A pull request was merged into ${{ github.base_ref }}.
+
+            Repository: ${{ github.repository }}
+            PR: #${{ github.event.pull_request.number }} - ${{ github.event.pull_request.title }}
+            Merged by: ${{ github.actor }}
+            Link: ${{ github.event.pull_request.html_url }}
