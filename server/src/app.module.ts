@@ -7,6 +7,7 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { DataSource } from 'typeorm';
 import * as mysql from 'mysql2/promise';
 import { ConfigModule, ConfigService  } from '@nestjs/config';
+import { UserModule } from './user/user.module';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -76,6 +77,7 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
         }
       },
     }),
+    UserModule,
 
   ],
   controllers: [AppController],
