@@ -23,7 +23,7 @@ jobs:
           username: ${{ secrets.MAIL_USERNAME }}
           password: ${{ secrets.MAIL_PASSWORD }}
           subject: "New PR Opened: #${{ github.event.pull_request.number }} - ${{ github.event.pull_request.title }}"
-          to: akarshvamshis1915@gmail.com, gowthamvikas95@gmail.com
+          to: akarshvamshis1915@gmail.com, gowthamvikas95@gmail.com, nice484nice@gmail.com
           from: "GitHub Notifications <${{ secrets.MAIL_USERNAME }}>"
           body: |
             A new pull request has been raised targeting ${{ github.base_ref }}.
@@ -43,7 +43,7 @@ jobs:
           username: ${{ secrets.MAIL_USERNAME }}
           password: ${{ secrets.MAIL_PASSWORD }}
           subject: "PR Merged: #${{ github.event.pull_request.number }} - ${{ github.event.pull_request.title }}"
-          to: akarshvamshis1915@gmail.com, gowthamvikas95@gmail.com
+          to: akarshvamshis1915@gmail.com, gowthamvikas95@gmail.com, nice484nice@gmail.com
           from: "GitHub Notifications <${{ secrets.MAIL_USERNAME }}>"
           body: |
             A pull request was merged into ${{ github.base_ref }}.
